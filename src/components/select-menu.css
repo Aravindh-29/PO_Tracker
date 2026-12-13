@@ -1,0 +1,146 @@
+.select-menu {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.select-menu--field {
+  display: grid;
+  width: 100%;
+}
+.select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 11px;
+  border: 1px solid #dcd6e5;
+  border-radius: 8px;
+  background: #fff;
+  color: #292338;
+  font-size: 13px;
+  font-weight: 450;
+  text-align: left;
+}
+.select-trigger:hover:not(:disabled),
+.select-trigger[aria-expanded="true"] {
+  border-color: #aea2be;
+}
+.select-trigger:focus-visible {
+  outline: 2px solid #6b6281;
+  outline-offset: 2px;
+}
+.select-trigger > svg {
+  color: #766c87;
+}
+.select-trigger > svg:last-child {
+  margin-left: auto;
+}
+.select-caption,
+.select-copy b {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.select-dashboard-trigger {
+  min-height: 44px;
+  gap: 7px;
+  padding: 6px 11px;
+}
+.select-copy {
+  min-width: 0;
+}
+.select-copy small {
+  display: block;
+  color: #71697e;
+  font-size: 10px;
+  line-height: 1.35;
+}
+.select-copy b {
+  max-width: 160px;
+  color: #282031;
+  font-size: 12px;
+  font-weight: 650;
+}
+.select-popup {
+  position: fixed;
+  z-index: 90;
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #bdb6c7 transparent;
+  margin: 0;
+  padding: 5px;
+  border: 1px solid #e1dce8;
+  border-radius: 10px;
+  background: #fff;
+  color: #30293c;
+  box-shadow:
+    0 10px 28px #2e21331a,
+    0 2px 6px #2e21330b;
+}
+.select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 33px;
+  margin: 0;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #30293c;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.select-option[aria-selected="true"],
+.select-option[aria-pressed="true"] {
+  color: #6231b1;
+  background: #f3eefb;
+}
+.select-option:hover:not(:disabled),
+.select-option.is-active:not([aria-selected="true"]),
+.select-option:focus-visible {
+  background: #f4f2f7;
+}
+.select-option:focus-visible {
+  outline: 1px solid #8c7f9d;
+  outline-offset: -1px;
+}
+.select-form-value {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  opacity: 0;
+  pointer-events: none;
+}
+.select-trigger[aria-invalid="true"] {
+  border-color: #b74352;
+}
+.select-error,
+.select-empty {
+  padding: 4px;
+  font-size: 12px;
+}
+.select-error {
+  color: #a12e42;
+}
+.select-empty {
+  display: block;
+  color: #71697e;
+}

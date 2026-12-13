@@ -1,0 +1,507 @@
+.dir-listbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--wp-line);
+}
+.dir-listbar .wp-search {
+  flex: 0 1 320px;
+}
+.dir-companylist {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+}
+.dir-companylist:empty {
+  display: none;
+}
+.dir-document-groups {
+  display: grid;
+  grid-auto-rows: max-content;
+  gap: 14px;
+}
+.dir-hero {
+  border: 1px solid hsl(var(--company-hue) 35% 85%);
+  border-left: 5px solid hsl(var(--company-hue) 55% 42%);
+  border-radius: 12px;
+  background: linear-gradient(
+    105deg,
+    hsl(var(--company-hue) 58% 95%),
+    hsl(var(--company-hue) 33% 99%) 83%
+  );
+}
+.dir-companyrow {
+  --card-background:
+    radial-gradient(ellipse at 92% 0%, hsl(var(--company-hue) 30% 48%), transparent 40%),
+    linear-gradient(130deg, hsl(var(--company-hue) 31% 20%), hsl(var(--company-hue) 35% 31%));
+  position: relative;
+  isolation: isolate;
+  color: white;
+  border: 1px solid transparent;
+  border-left-width: 5px;
+  border-radius: 12px;
+  background: var(--card-background);
+  background-origin: border-box;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  min-width: 0;
+}
+.dir-companyrow[data-company="oracle"] {
+  --card-background:
+    radial-gradient(ellipse at 92% 0%, #6c69af, transparent 38%),
+    linear-gradient(130deg, #302747, #423a79);
+}
+.dir-companylist > .dir-companyrow::after {
+  inset: -1px -1px -1px -5px;
+  border-radius: inherit;
+  /* Show a slice of the card's curves inside the shorter list row. */
+  background-size: 100% max(100%, min(32vw, 410px));
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.dir-companyrow:hover {
+  box-shadow: 0 0 0 2px #8976b1;
+}
+.dir-companyrow .dir-namegroup small,
+.dir-companyrow .dir-value small,
+.dir-companyrow .dir-arrow {
+  color: #fffffff0;
+}
+.dir-companyrow .wp-loss,
+.dir-companyrow .wp-positive {
+  color: inherit;
+}
+.dir-companyrow .dir-avatar {
+  color: white;
+  background: #ffffff1c;
+  border-color: #ffffff40;
+}
+.dir-companyrow .wp-btn {
+  color: white;
+  background: #18102238;
+  border-color: #ffffff70;
+}
+.dir-companyrow .wp-btn.dir-danger {
+  color: #ffe2e6;
+  background: #18102238;
+  border-color: #ffcad28a;
+}
+.dir-companyrow .wp-btn:hover,
+.dir-companyrow .wp-btn.dir-danger:hover {
+  color: white;
+  background: #ffffff29;
+  border-color: #ffffffbd;
+}
+.dir-companyrow button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -3px;
+}
+.dir-companyopen,
+.dir-person,
+.dir-orderrow {
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  color: inherit;
+}
+.dir-companyopen {
+  border-radius: 8px;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(145px, 1.6fr) minmax(90px, 1fr) minmax(
+      90px,
+      1fr
+    ) 16px;
+  align-items: center;
+  column-gap: 15px;
+  padding: 17px 0 17px 16px;
+}
+.dir-companyopen:hover .dir-namegroup strong,
+.dir-person:hover .dir-namegroup strong,
+.dir-orderrow:hover .dir-namegroup strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dir-namegroup {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+.dir-namegroup > span:last-child,
+.dir-namegroup > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dir-namegroup strong,
+.dir-namegroup small,
+.dir-value small,
+.dir-value b {
+  display: block;
+}
+.dir-namegroup strong {
+  font-size: 15px;
+}
+.dir-namegroup small,
+.dir-value small,
+.dir-hero small,
+.dir-assignees {
+  color: var(--wp-muted);
+  font-size: 12px;
+}
+.dir-value b {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+.dir-avatar {
+  background: hsl(var(--company-hue) 56% 89%);
+  color: hsl(var(--company-hue) 58% 29%);
+  border: 1px solid hsl(var(--company-hue) 38% 79%);
+  border-radius: 11px;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 13px;
+}
+.dir-arrow {
+  color: var(--wp-muted);
+}
+.dir-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.dir-companyrow > .dir-row-actions {
+  padding-right: 15px;
+}
+.dir-row-actions .dir-danger {
+  color: #aa3949;
+  border-color: #ecccd1;
+  background: white;
+}
+.dir-row-actions .dir-danger:hover {
+  background: #fff1f3;
+  border-color: #d9909c;
+}
+.dir-back {
+  margin-bottom: -7px;
+}
+.dir-back button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  border: 0;
+  background: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--wp-muted);
+  padding: 3px 0;
+}
+.dir-back button:hover {
+  color: var(--wp-brand);
+}
+.dir-hero {
+  padding: 20px 24px;
+  display: grid;
+  gap: 19px;
+}
+.dir-herotop,
+.dir-herofoot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.dir-herotop {
+  justify-content: space-between;
+}
+.dir-hero .dir-avatar {
+  width: 46px;
+  height: 46px;
+  font-size: 16px;
+}
+.dir-herotop h1 {
+  font-size: clamp(23px, 2.5vw, 37px);
+  line-height: 1.1;
+  margin-top: 3px;
+}
+.dir-herofoot {
+  gap: clamp(15px, 3vw, 50px);
+  border-top: 1px solid hsl(var(--company-hue) 26% 84%);
+  padding-top: 13px;
+}
+.dir-herofoot strong {
+  display: block;
+  font-size: clamp(16px, 1.6vw, 25px);
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+.dir-herofoot .wp-btn {
+  margin-left: auto;
+}
+.resource-profile-actions {
+  flex-wrap: wrap;
+}
+@media (min-width: 1400px) {
+  .dir-hero.resource-ledger-hero {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px 24px;
+  }
+  .resource-ledger-hero .dir-herotop { display: contents; }
+  .resource-ledger-hero .dir-herofoot {
+    flex: 1 1 auto;
+    border-top: 0;
+    padding-top: 0;
+    border-inline-start: 1px solid var(--wp-line);
+    padding-inline-start: 24px;
+    gap: 14px 28px;
+  }
+  .resource-ledger-hero .resource-profile-actions { order: 1; }
+}
+.dir-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  border-bottom: 1px solid var(--wp-line);
+  gap: 5px;
+}
+.dir-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--wp-muted);
+  padding: 8px 12px 10px;
+  font-weight: 600;
+  font-size: 13px;
+}
+.dir-tabs button[aria-current="page"] {
+  border-bottom-color: var(--wp-brand);
+  color: var(--wp-brand);
+}
+.dir-tabs button span {
+  font-size: 10px;
+  min-width: 18px;
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: #efecf6;
+}
+.dir-items {
+  display: grid;
+  min-width: 0;
+}
+.dir-person,
+.dir-orderrow {
+  display: grid;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 20px;
+}
+.dir-person {
+  flex: 1;
+  grid-template-columns: minmax(150px, 1.5fr) repeat(3, minmax(80px, 1fr)) 16px;
+}
+.dir-resource-row {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.dir-resource-delete {
+  margin-inline-end: 16px;
+}
+.dir-orderrow {
+  position: relative;
+  grid-template-columns: minmax(140px, 1.6fr) minmax(115px, 1fr) minmax(100px, 1fr) minmax(
+      70px,
+      0.6fr
+    ) 15px;
+}
+.dir-order-open {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.dir-order-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+.dir-orderrow .po-month-trigger {
+  position: relative;
+  z-index: 1;
+}
+.dir-resource-row + .dir-resource-row,
+.dir-orderrow + .dir-orderrow {
+  border-top: 1px solid var(--wp-line);
+}
+.dir-person:hover,
+.dir-orderrow:hover {
+  background: #f8f6fc;
+}
+.dir-files,
+.dir-order-assignees,
+.dir-order-assignees button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.dir-files {
+  color: var(--wp-muted);
+  font-size: 12px;
+}
+.dir-assignees {
+  padding: 12px 20px;
+  overflow-wrap: anywhere;
+}
+.wp-orderhero.dir-orderhero {
+  background:
+    radial-gradient(
+      ellipse at 95% 2%,
+      hsl(var(--company-hue) 35% 49%),
+      transparent 44%
+    ),
+    linear-gradient(
+      125deg,
+      hsl(var(--company-hue) 39% 21%),
+      hsl(var(--company-hue) 41% 32%)
+    );
+}
+.dir-order-assignees {
+  flex-wrap: wrap;
+  color: #fff;
+  font-size: 12px;
+  margin-top: 8px;
+}
+.dir-order-assignees button {
+  background: #ffffff12;
+  color: #fff;
+  border: 1px solid #ffffff4a;
+  border-radius: 7px;
+  padding: 2px 6px;
+}
+@media (max-width: 1100px) {
+  .dir-companyopen {
+    grid-template-columns: minmax(120px, 1.4fr) minmax(73px, 1fr) minmax(
+        63px,
+        1fr
+      ) 12px;
+    gap: 9px;
+  }
+  .dir-companyrow {
+    gap: 8px;
+  }
+}
+@media (max-width: 720px) {
+  .dir-companyrow {
+    flex-direction: column;
+    gap: 0;
+  }
+  .dir-companyopen {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 15px;
+    row-gap: 11px;
+    padding: 14px;
+  }
+  .dir-companyopen .dir-namegroup {
+    grid-column: 1 / 3;
+  }
+  .dir-companyopen .dir-arrow {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .dir-companyopen .dir-value {
+    grid-row: 2;
+  }
+  .dir-companyrow > .dir-row-actions {
+    justify-content: flex-end;
+    border-top: 1px solid #ffffff30;
+    padding: 6px 12px;
+  }
+  .dir-companylist {
+    padding: 10px;
+  }
+  .dir-hero {
+    padding: 16px;
+  }
+  .dir-herofoot {
+    gap: 14px 24px;
+  }
+  .dir-herofoot .wp-btn {
+    margin-left: 0;
+  }
+  .dir-person,
+  .dir-orderrow {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 12px;
+    padding: 12px 14px;
+    gap: 8px;
+  }
+  .dir-person .dir-namegroup,
+  .dir-orderrow .dir-namegroup {
+    grid-column: 1/4;
+  }
+  .dir-person .dir-arrow,
+  .dir-orderrow .dir-arrow {
+    grid-column: 4;
+    grid-row: 1;
+  }
+  .dir-person .dir-value,
+  .dir-orderrow .dir-value,
+  .dir-orderrow .dir-files {
+    grid-row: 2;
+  }
+  .dir-orderrow :is(.po-month-label, .po-month-trigger) {
+    max-width: 100%;
+    white-space: normal;
+  }
+  .dir-resource-delete {
+    margin-inline-end: 10px;
+    padding: 8px;
+  }
+  .dir-resource-delete span {
+    display: none;
+  }
+  .dir-tabs button {
+    padding: 7px 6px;
+    font-size: 12px;
+  }
+  .dir-tabs button svg {
+    display: none;
+  }
+  .dir-listbar {
+    padding: 12px;
+  }
+  .dir-listbar .wp-search {
+    flex: 1 1 100%;
+  }
+}
+.dir-entry-details { padding: 18px 20px 20px; }
+.dir-entry-details dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+  gap: 16px 20px;
+  margin: 0;
+}
+.dir-entry-details dt { color: var(--wp-muted); font-size: 13px; }
+.dir-entry-details dd { margin: 3px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.dir-entry-details .dir-value-billing { color: #20568d; }
+.dir-entry-details .dir-value-unbilled { color: #90510b; }
+.dir-entry-details .dir-value-cost { color: var(--wp-brand); }
+.dir-entry-details .dir-value-zero { color: var(--wp-muted); }
+.dir-entry-details .dir-entry-remark { grid-column: 1 / -1; white-space: pre-wrap; }

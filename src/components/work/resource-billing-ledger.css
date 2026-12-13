@@ -1,0 +1,162 @@
+.resource-billing-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.resource-billing-panel > .wp-panelhead {
+  flex: 1 1 auto;
+  min-height: 0;
+  justify-content: flex-start;
+  padding: 14px 18px;
+  border: 0;
+}
+.resource-billing-panel > .dir-listbar {
+  min-width: 0;
+  max-width: 100%;
+  padding: 12px 18px;
+  border: 0;
+}
+.resource-billing-panel > .table-pager,
+.resource-billing-panel > .resource-billing-scroll {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+.resource-billing-scroll {
+  max-block-size: min(52dvh, 32rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-block-start: 1px solid var(--wp-line);
+}
+.resource-billing-scroll:focus-visible {
+  outline: 2px solid var(--wp-brand);
+  outline-offset: -2px;
+}
+.resource-billing-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.resource-billing-table :is(th, td) { padding: 10px 13px; }
+.resource-billing-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: #f7f6fa;
+  color: #5b546b;
+  font-weight: 650;
+}
+.resource-billing-table > :is(thead, tbody) > tr > :nth-child(-n + 3) { text-align: left; }
+.resource-billing-table tbody tr[data-selected] { background: #f4f0fc; }
+.resource-billing-table tbody tr[data-selected] > th { box-shadow: inset 3px 0 #7852c7; }
+.resource-billing-table .wp-gaprow > :is(td, th) { background: #fcebe9; }
+.resource-billing-table td:last-child { font-weight: 650; }
+.resource-billing-table tfoot :is(td, th) {
+  position: sticky;
+  inset-block-end: 0;
+  background: #e4f4eb;
+  color: #204036;
+}
+.resource-billing-order {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.resource-billing-order .wp-textbtn {
+  color: #332b47;
+  font-weight: 680;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-inline-size: 20rem;
+  text-align: start;
+}
+.resource-billing-order small {
+  display: block;
+  font-size: 11px;
+  font-weight: 450;
+  color: var(--wp-muted);
+}
+.resource-cost-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 29px;
+  height: 29px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #625673;
+  background: transparent;
+  cursor: pointer;
+}
+.resource-cost-toggle:hover,
+.resource-cost-toggle[aria-expanded="true"] {
+  background: #eae2f8;
+  color: #5f3a99;
+}
+.resource-unbilled {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #fff0d3;
+  color: #804508;
+  font-weight: 650;
+}
+.resource-entry-costs {
+  min-width: 0;
+  flex: 1 1 100%;
+  margin: 14px 16px;
+  border: 1px solid #e2d9ef;
+  border-radius: 10px;
+  background: #fdfcfe;
+}
+.resource-entry-costs header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 10px 15px;
+  border-radius: 9px 9px 0 0;
+  border-bottom: 1px solid #e8e1ef;
+  background: #f7f3fb;
+}
+.resource-entry-costs h3 {
+  margin: 0;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.resource-entry-costs h3 span { color: #85759c; }
+.resource-entry-costs p,
+.resource-billing-empty {
+  color: var(--wp-muted);
+  font-size: 13px;
+}
+.resource-entry-costs p { margin: 10px 15px 0; }
+.resource-billing-empty { margin: 16px 20px; }
+.resource-entry-costs dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: 10px 0;
+  margin: 0;
+  padding: 14px 0;
+}
+.resource-entry-costs dl > div {
+  min-width: 0;
+  padding: 0 15px;
+  border-inline-start: 1px solid #ebe5f1;
+}
+.resource-entry-costs dl > div:first-child { border: 0; }
+.resource-entry-costs dt { font-size: 12px; color: var(--wp-muted); }
+.resource-entry-costs dd {
+  margin: 4px 0 0;
+  font-size: 15px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .resource-billing-panel > .wp-panelhead,
+  .resource-billing-panel > .dir-listbar { padding: 10px 12px; }
+  .resource-entry-costs { margin: 10px; }
+}

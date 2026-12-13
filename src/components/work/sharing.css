@@ -1,0 +1,189 @@
+.sharing-dashboard {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+  container: sharing / inline-size;
+}
+.sharing-dashboard .wp-heading { margin: 0; }
+.sharing-dashboard .wp-heading > .wp-actions { flex-wrap: wrap; }
+.sharing-metrics {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  gap: 14px;
+  margin: 0;
+}
+.sharing-metrics > div, .sharing-panel {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid var(--wp-line);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px #21163a06;
+}
+.sharing-metrics > div {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(18px, 1.8vw, 28px);
+}
+.sharing-metrics dt {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  color: #51475f;
+  font-size: 14px;
+  font-weight: 600;
+}
+.sharing-metrics dt svg { color: #796398; flex-shrink: 0; }
+.sharing-metrics dd { margin: 12px 0 0; font-weight: 680; font-size: clamp(26px, 2.65vw, 45px); line-height: 1.12; letter-spacing: -.045em; overflow-wrap: anywhere; }
+.sharing-metrics .sharing-context { margin: 10px 0 0; font-size: 13px; font-weight: 450; line-height: 1.4; letter-spacing: 0; color: var(--wp-muted); }
+.sharing-metrics .sharing-net { isolation: isolate; background: linear-gradient(118deg, #322248, #55407b); border-color: #44305f; color: white; }
+.sharing-net::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: repeating-radial-gradient(circle at 115% 130%, transparent 0 23px, #e8dcff18 24px 25px, transparent 26px 45px);
+}
+.sharing-net dt, .sharing-net dt svg, .sharing-net .sharing-context { color: #e7ddf4; }
+.sharing-estimate { display: block; margin-top: 4px; font-size: 12px; font-weight: 550; }
+.sharing-positive { color: #087467; }
+.sharing-negative { color: #ae3452; }
+.sharing-zero { color: #5e576a; }
+.sharing-pending { color: #8c510e; }
+.sharing-workspace {
+  display: grid;
+  grid-template-columns: minmax(300px, .8fr) minmax(0, 1.36fr);
+  gap: 18px;
+  align-items: start;
+  min-width: 0;
+}
+.sharing-panel { overflow: hidden; }
+.sharing-focus-pane { min-width: 0; scroll-margin-block-start: 12px; }
+.sharing-dashboard h2 { font-size: clamp(17px, 1.3vw, 22px); }
+.sharing-directory-head, .sharing-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--wp-line);
+}
+.sharing-directory-head > div:first-child { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.sharing-directory-head > div:first-child > svg { color: #795aa4; flex-shrink: 0; }
+.sharing-directory-head .select-trigger { min-height: 32px; font-size: 12px; }
+.sharing-search { padding: 12px 18px; border-bottom: 1px solid var(--wp-line); }
+.sharing-search .wp-search { width: 100%; max-width: 100%; }
+.sharing-company-list, .sharing-table-scroll { overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #ae9ac7 transparent; }
+.sharing-company-list { max-height: 430px; }
+.sharing-company {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 14px;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border: 0;
+  border-bottom: 1px solid #eeeaf2;
+  background: white;
+  text-align: left;
+  color: var(--wp-text);
+  font: inherit;
+  cursor: pointer;
+}
+.sharing-company:last-child { border-bottom: 0; }
+.sharing-company:hover { background: #faf8fc; }
+.sharing-company[aria-pressed="true"] { background: #f4effb; box-shadow: inset 3px 0 #7654bb; }
+.sharing-company[data-gap="true"] { background: #fbefee; }
+.sharing-company:focus-visible { outline: 2px solid #6e51a6; outline-offset: -3px; }
+.sharing-company > svg { color: #95899f; }
+.sharing-company-name { min-width: 0; display: grid; gap: 3px; overflow-wrap: anywhere; }
+.sharing-company-name strong { font-weight: 630; }
+.sharing-company-name small, .sharing-directory-foot { color: var(--wp-muted); font-size: 12px; }
+.sharing-company-value { font-weight: 650; font-size: 14px; overflow-wrap: anywhere; }
+.sharing-directory-foot {
+  padding: 11px 18px;
+  border-top: 1px solid var(--wp-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sharing-directory-foot label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.sharing-directory-foot input { accent-color: var(--wp-brand); }
+.sharing-detail-head > div { min-width: 0; flex: 1 1 145px; }
+.sharing-label { font-size: 12px; font-weight: 550; color: var(--wp-muted); }
+.sharing-detail-head h2 { margin-top: 3px; font-size: 23px; overflow-wrap: anywhere; }
+.sharing-split {
+  display: flex;
+  gap: clamp(16px, 2.3vw, 36px);
+  align-items: center;
+  padding: 21px 24px;
+  background: linear-gradient(118deg, #fbf9fe, #fff);
+}
+.sharing-ring {
+  flex: 0 0 auto;
+  width: clamp(102px, 9vw, 132px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 13px;
+  display: grid;
+  background-color: #e5e1eb;
+  box-sizing: border-box;
+}
+.sharing-ring > span { display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; background: #fdfbff; }
+.sharing-ring strong { font-size: clamp(18px, 1.6vw, 27px); line-height: 1.05; letter-spacing: -.045em; }
+.sharing-ring small { font-size: 10px; margin-top: 3px; color: var(--wp-muted); }
+.sharing-split-info { display: grid; gap: 5px; min-width: 0; }
+.sharing-split-info > span { font-size: 13px; font-weight: 550; }
+.sharing-split-info > strong { font-size: clamp(23px, 2.1vw, 35px); line-height: 1.2; letter-spacing: -.045em; overflow-wrap: anywhere; }
+.sharing-split-info small { font-size: 12px; color: var(--wp-muted); }
+.sharing-others { display: flex; align-items: center; gap: 6px; }
+.sharing-others i, .sharing-stakeholders i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.sharing-table-scroll { max-height: 350px; }
+.sharing-stakeholders { width: 100%; border-spacing: 0; table-layout: fixed; font-size: 14px; }
+.sharing-stakeholders th, .sharing-stakeholders td { text-align: right; padding: 11px 16px; border-bottom: 1px solid #eeebf2; overflow-wrap: anywhere; }
+.sharing-stakeholders tr > :first-child { width: 46%; text-align: left; padding-left: 24px; }
+.sharing-stakeholders tr > :nth-child(2) { width: 18%; }
+.sharing-stakeholders tr > :last-child { padding-right: 24px; }
+.sharing-stakeholders thead th { position: sticky; top: 0; z-index: 1; background: #f6f4f9; color: #655c72; font-size: 12px; font-weight: 600; }
+.sharing-stakeholders tbody th { font-weight: 550; }
+.sharing-stakeholders tbody th span { display: flex; gap: 9px; align-items: center; }
+.sharing-stakeholders tbody td:last-child { font-weight: 650; }
+.sharing-total {
+  display: grid;
+  grid-template-columns: 46% 18% 36%;
+  align-items: center;
+  background: #f1f6f4;
+  color: #30473e;
+  font-weight: 600;
+  font-size: 14px;
+}
+.sharing-total > * { padding: 12px 16px; text-align: right; overflow-wrap: anywhere; }
+.sharing-total > :first-child { text-align: left; padding-left: 24px; }
+.sharing-total > :last-child { padding-right: 24px; }
+.sharing-empty, .sharing-placeholder { padding: 20px; margin: 0; color: var(--wp-muted); font-size: 14px; }
+.sharing-placeholder { display: grid; justify-items: center; align-content: center; gap: 12px; min-height: 180px; }
+.sharing-placeholder p { margin: 0; }
+@container sharing (max-width: 820px) {
+  .sharing-workspace { grid-template-columns: minmax(0, 1fr); }
+  .sharing-company-list { max-height: 230px; }
+  .sharing-metrics { gap: 10px; }
+  .sharing-metrics > div { padding: 16px; }
+}
+@container sharing (max-width: 590px) {
+  .sharing-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sharing-net { grid-column: 1 / -1; }
+  .sharing-metrics dt { font-size: 12px; gap: 6px; }
+  .sharing-metrics > div:not(.sharing-net) dt { min-height: 2.7em; }
+  .sharing-metrics dt svg { width: 14px; }
+  .sharing-metrics dd { font-size: clamp(21px, 5.8vw, 30px); }
+  .sharing-metrics .sharing-context { font-size: 11px; }
+  .sharing-detail-head, .sharing-directory-head, .sharing-split { padding: 14px; }
+  .sharing-company, .sharing-directory-foot { padding-inline: 14px; }
+  .sharing-stakeholders, .sharing-total { font-size: 12px; }
+  .sharing-stakeholders :is(th, td), .sharing-total > * { padding: 9px 6px; }
+  .sharing-stakeholders tr > :first-child, .sharing-total > :first-child { padding-left: 14px; }
+  .sharing-stakeholders tr > :last-child, .sharing-total > :last-child { padding-right: 14px; }
+  .sharing-detail-head .wp-btn { min-height: 32px; padding: 5px 8px; }
+}

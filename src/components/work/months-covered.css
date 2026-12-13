@@ -1,0 +1,174 @@
+.po-month-label {
+  color: #23433f;
+  white-space: nowrap;
+}
+
+.po-month-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 24px;
+  padding: 2px 7px;
+  border: 1px solid #afd4c9;
+  border-radius: 6px;
+  background: #f1faf7;
+  color: #195a4e;
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.po-month-trigger:is(:hover, [aria-expanded="true"]) {
+  border-color: #80b7a5;
+  background: #e1f4ec;
+}
+
+.po-month-trigger[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.select-popup:has(> .po-month-list) {
+  border-color: #b7d7ca;
+  scrollbar-color: #9bb9ae transparent;
+}
+
+.po-month-list {
+  padding: 5px 7px;
+  font: 13px/1.35 "Segoe UI", Arial, sans-serif;
+  color: #263a33;
+}
+
+.po-month-calendar,
+.po-month-dates-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #90b4a5 transparent;
+  scrollbar-width: thin;
+}
+
+.po-month-calendar {
+  /* Year heading and two rows of month chips. */
+  max-block-size: 6.1em;
+}
+
+.po-selected-month {
+  margin-bottom: 7px;
+}
+
+.po-month-dates-scroll {
+  /* Column headings and three single-line PO rows. */
+  max-block-size: 8.7em;
+  margin-top: 12px;
+}
+
+.po-month-list :is(.po-month-calendar, .po-month-dates-scroll):focus-visible {
+  outline: 2px solid #4d8878;
+  outline-offset: 1px;
+}
+
+.po-month-year + .po-month-year {
+  border-top: 1px solid #e2ebe7;
+  margin-top: 10px;
+  padding-top: 10px;
+}
+
+.po-month-year-heading, .po-month-paging {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.po-month-year-heading strong {
+  font-size: 14px;
+}
+
+.po-month-year-heading span {
+  font-size: 12px;
+  color: #557066;
+}
+
+.po-month-year ul {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+  margin: 7px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.po-month-year li {
+  border-radius: 4px;
+  background: #eef7f2;
+  color: #235949;
+  line-height: 24px;
+  text-align: center;
+}
+
+.po-month-year li[aria-current="true"] {
+  background: #205f50;
+  color: #fff;
+  font-weight: 700;
+}
+
+.po-month-dates {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1px solid #dbe8e1;
+  table-layout: fixed;
+  text-align: left;
+}
+
+.po-month-dates thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #fff;
+}
+
+.po-month-dates :is(th, td) {
+  padding: 5px 6px 5px 0;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.po-month-dates thead th {
+  padding-top: 9px;
+  padding-bottom: 2px;
+  color: #557066;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.po-month-dates th:first-child {
+  width: 38%;
+}
+
+.po-month-dates th[scope="row"] {
+  font-weight: 600;
+}
+
+.po-month-dates td {
+  font-variant-numeric: tabular-nums;
+}
+
+.po-month-dates tbody tr + tr {
+  border-top: 1px solid #eef3f0;
+}
+
+.po-month-paging {
+  margin-bottom: 10px;
+}
+
+.po-month-paging button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid #b7d7ca;
+  border-radius: 5px;
+  background: #f1faf7;
+  color: #195a4e;
+}

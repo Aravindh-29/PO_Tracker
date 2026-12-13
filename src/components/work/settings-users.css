@@ -1,0 +1,89 @@
+.admin-users-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.admin-users-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 20px;
+}
+.admin-users-list li + li {
+  border-top: 1px solid var(--wp-line);
+}
+.admin-users-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.admin-users-identity {
+  display: grid;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}
+.admin-users-identity strong {
+  font-size: 14px;
+  font-weight: 620;
+}
+.admin-users-identity small,
+.admin-users-password-options small,
+.admin-users-description {
+  color: var(--wp-muted);
+}
+.admin-users-state,
+.admin-users-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 20px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.admin-users-state .wp-error {
+  margin: 0;
+}
+.admin-users-notice {
+  background: #eaf6ef;
+  color: #1f6544;
+}
+.admin-users-description {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.admin-users-description strong {
+  color: var(--wp-text);
+}
+.admin-users-fields {
+  display: grid;
+  gap: 14px;
+}
+.admin-users-password-options,
+.admin-users-password-options label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.admin-users-password-options {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: -8px;
+  font-size: 13px;
+}
+.admin-users-password-options input {
+  accent-color: var(--wp-brand);
+}
+@media (max-width: 560px) {
+  .admin-users-list li {
+    padding: 14px;
+    column-gap: 10px;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .admin-users-actions {
+    grid-column: 1 / -1;
+  }
+}

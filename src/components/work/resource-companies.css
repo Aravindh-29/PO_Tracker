@@ -1,0 +1,43 @@
+.resource-company-panel .po-resource-scroll {
+  max-block-size: min(215px, 48dvh);
+}
+.resource-company-table tr > :nth-child(2) {
+  text-align: left;
+}
+.resource-company-table tbody th > span {
+  max-inline-size: 10rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.resource-company-table .resource-company-period {
+  max-inline-size: 13rem;
+  min-inline-size: 7rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.resource-company-period small {
+  display: block;
+  color: #58695e;
+  font-size: 11px;
+}
+.resource-company-table tfoot :is(th, td) {
+  position: sticky;
+  bottom: 0;
+  border-top: 1px solid #c6ded3;
+  background: #e9f5ed;
+  font-weight: 650;
+}
+.resource-company-table tfoot td:nth-child(2) {
+  text-align: right;
+}
+@media (max-width: 700px) {
+  .resource-company-table thead th:first-child,
+  .resource-company-table tbody th {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    border-right: 1px solid #dbe7df;
+  }
+  .resource-company-table tbody th { background: #fff; }
+  .resource-company-table thead th:first-child { z-index: 2; }
+}

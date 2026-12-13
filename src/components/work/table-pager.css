@@ -1,0 +1,47 @@
+.table-pager {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 5px 12px;
+  border-top: 1px solid #e0dcea;
+  color: #645c75;
+  background: #faf9fc;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.table-pager > div { display: flex; align-items: center; gap: 4px; }
+.table-pager > div > span { padding-inline: 4px; }
+.table-pager button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid #d9d2e7;
+  border-radius: 6px;
+  background: white;
+  color: #514061;
+}
+.table-pager svg { width: 15px; height: 15px; }
+.table-pager button:disabled { opacity: .4; }
+.table-pager button:hover:enabled { background: #eee9f8; }
+.wp-scroll-region {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  max-block-size: min(52dvh, 32rem);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #9280a7 transparent;
+}
+.wp-scroll-region:focus-visible {
+  outline: 2px solid #7353b7;
+  outline-offset: -2px;
+}
+.wp-scroll-region > .wp-table > thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}

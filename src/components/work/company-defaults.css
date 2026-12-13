@@ -1,0 +1,88 @@
+.company-default-tabs {
+  margin: 0;
+  padding-inline: 20px;
+}
+
+.company-default-fields,
+.company-profit-shares,
+.company-resource-rates {
+  padding: 18px 24px;
+}
+
+.company-default-fields fieldset,
+.company-resource-rate fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.company-profit-shares {
+  border-top: 1px solid var(--wp-line);
+}
+
+.company-default-grid,
+.company-resource-rate fieldset {
+  display: grid;
+  gap: 10px 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.company-default-save {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 15px;
+  border-top: 1px solid var(--wp-line);
+}
+
+.company-resource-rate {
+  padding-block: 12px;
+  border-top: 1px solid var(--wp-line);
+}
+
+.company-resource-rate fieldset {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 180px) auto;
+  align-items: end;
+}
+
+.company-resource-rate strong {
+  align-self: center;
+  overflow-wrap: anywhere;
+}
+
+.company-default-save [role="status"],
+.company-rate-status {
+  color: var(--green);
+  font-size: 13px;
+}
+
+.company-rate-status {
+  display: block;
+  margin-top: 7px;
+}
+
+@media (max-width: 720px) {
+  .company-default-fields,
+  .company-profit-shares,
+  .company-resource-rates {
+    padding-inline: 14px;
+  }
+
+  .company-default-grid,
+  .company-resource-rate fieldset {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .company-resource-rate strong {
+    grid-column: 1 / -1;
+  }
+
+  .company-resource-rate button {
+    grid-column: 2;
+    justify-self: end;
+  }
+}
