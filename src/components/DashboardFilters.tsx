@@ -14,7 +14,6 @@ import {
   Globe2,
   Building2,
   UserRound,
-  UsersRound,
   FolderOpen,
   CalendarDays,
   RotateCcw,
@@ -34,13 +33,11 @@ const monthFormat = new Intl.DateTimeFormat("en-IN", { month: "long", timeZone: 
 const months = Array.from({ length: 12 }, (_, i) => ({
   id: String(i + 1).padStart(2, "0"), name: monthFormat.format(Date.UTC(2000, i, 1)),
 }));
-const scopeLabels: Record<Scope, string> = { Global: "Portfolio", Company: "Company", User: "Resource", "Selected users": "Compare resources" };
-const scopeIcons = {
-  Global: Globe2,
-  Company: Building2,
-  User: UserRound,
-  "Selected users": UsersRound,
-};
+const scopes = [
+  { value: "Global", label: "Portfolio", Icon: Globe2 },
+  { value: "Company", label: "Company", Icon: Building2 },
+  { value: "User", label: "Resource", Icon: UserRound },
+] as const;
 type Choice = { id: string; name: string };
 
 export function initialFilters(data: Workspace, target?: string): Filters {
@@ -61,25 +58,20 @@ export function initialFilters(data: Workspace, target?: string): Filters {
   return filters;
 }
 
-function MultiChoice({
+function DashboardChoice({
   label,
   choices,
   selected,
   onChange,
   placeholder,
-  search,
-  multiple = true,
-  explicit = false,
 }: {
-  label: string;
+  label: "Resources" | "Months";
   choices: Choice[];
   selected: string[];
   onChange: (ids: string[]) => void;
   placeholder: string;
-  search?: boolean;
-  multiple?: boolean;
-  explicit?: boolean;
 }) {
+  const multiple = label === "Months";
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const trigger = useRef<HTMLButtonElement>(null);
@@ -103,9 +95,7 @@ function MultiChoice({
   }, []);
   const selectedIds = new Set(selected);
   const names = choices.filter((choice) => selectedIds.has(choice.id));
-  const allSelected = explicit
-    ? choices.length > 0 && selected.length === choices.length
-    : !selected.length;
+  const allSelected = !selected.length;
   const matches = open ? choices.filter((choice) =>
     choice.name.toLowerCase().includes(query.trim().toLowerCase()),
   ) : [];
@@ -113,9 +103,9 @@ function MultiChoice({
   const caption =
     names.length === 0
       ? placeholder
-      : names.length === 1
+      : !multiple || names.length === 1
         ? names[0].name
-        : `${names.length} ${label === "Months" ? "months" : "resources"}`;
+        : `${names.length} months`;
   const close = () => {
     setOpen(false);
     trigger.current?.focus();
@@ -183,14 +173,12 @@ function MultiChoice({
     }
   };
   const select = (id: string) => {
-    const ids =
-      multiple && selected.includes(id)
-        ? selected.filter((s) => s !== id)
-        : multiple
-          ? [...selected, id]
-          : [id];
-    onChange(ids);
-    if (!multiple) close();
+    if (multiple) {
+      onChange(selected.includes(id) ? selected.filter((month) => month !== id) : [...selected, id]);
+    } else {
+      onChange([id]);
+      close();
+    }
   };
   return (
     <div className="select-menu select-menu--dashboard">
@@ -209,10 +197,10 @@ function MultiChoice({
           }
         }}
       >
-        {label === "Months" ? (
+        {multiple ? (
           <CalendarDays size={15} />
         ) : (
-          <UsersRound size={15} />
+          <UserRound size={15} />
         )}
         <span className="select-copy">
           <small>{label}</small>
@@ -229,7 +217,7 @@ function MultiChoice({
           onDismiss={() => setOpen(false)}
         >
           <div ref={focusOnOpen} onKeyDown={moveFocus}>
-            {search && (
+            {!multiple && (
               <label className="db-option-search">
                 <Search size={14} />
                 <input
@@ -240,33 +228,18 @@ function MultiChoice({
                 />
               </label>
             )}
-            {multiple && (
-              <button
-                type="button"
-                className="select-option"
-                aria-pressed={allSelected}
-                onClick={() =>
-                  onChange(explicit ? choices.map((c) => c.id) : [])
-                }
-              >
-                <span>{label === "Months" ? "All months" : "All resources"}</span>
-                {allSelected && <Check size={15} />}
-              </button>
-            )}
-            {explicit && !!selected.length && (
-              <button
-                type="button"
-                className="select-option"
-                onClick={(event) => {
-                  event.currentTarget.parentElement
-                    ?.querySelector<HTMLElement>("input, button")
-                    ?.focus();
-                  onChange([]);
-                }}
-              >
-                Clear selection
-              </button>
-            )}
+            <button
+              type="button"
+              className="select-option"
+              aria-pressed={allSelected}
+              onClick={() => {
+                onChange([]);
+                if (!multiple) close();
+              }}
+            >
+              <span>{multiple ? "All months" : "All resources"}</span>
+              {allSelected && <Check size={15} />}
+            </button>
             {matches.slice(page.start, page.end).map((c) => (
               <button
                 key={c.id}
@@ -316,63 +289,38 @@ export default function DashboardFilters({
       const firstUser = users[0] || available[0]?.id;
       change({ ...filters, scope: s, users: firstUser ? [firstUser] : [] });
     }
-    if (s === "Selected users" && scope !== s) {
-      const initial = users.length >= 2 ? users : [...new Set([...users, ...available.map((r) => r.id)])].slice(0, 2);
-      change({ ...filters, scope: s, users: initial });
-    }
   };
   const selectCompanyProject = (id: string, nextProject: string) => {
-    const eligible = dashboardResources(data, id, nextProject);
-    const eligibleIds = new Set(eligible.map((r) => r.id));
-    const legal = users.filter((uid) => eligibleIds.has(uid));
-    if (scope === "User" && !legal.length) {
-      const next = eligible[0];
-      if (next) legal.push(next.id);
-    }
-    if (scope === "Selected users" && users.length && !legal.length) {
-      legal.push(...eligible.slice(0, 2).map((resource) => resource.id));
-    }
+    const eligible = scope === "User" ? dashboardResources(data, id, nextProject) : [];
+    const resource = eligible.find((r) => r.id === users[0]) ?? eligible[0];
     change({
       ...filters,
       company: id,
       project: nextProject,
-      users: legal,
-      scope:
-        scope === "Selected users" || scope === "User"
-          ? scope
-          : id
-            ? "Company"
-            : "Global",
+      users: resource ? [resource.id] : [],
+      scope: resource ? "User" : id ? "Company" : "Global",
     });
   };
-  const pickUsers = (ids: string[]) =>
+  const pickResource = ([id]: string[]) =>
     change({
       ...filters,
-      users: ids,
-      scope:
-        scope === "User"
-          ? "User"
-          : scope === "Selected users" || ids.length
-            ? "Selected users"
-            : scope,
+      users: id ? [id] : [],
+      scope: id ? "User" : company ? "Company" : "Global",
     });
   return (
     <div className="db-filter-area">
       <div className="db-scopes" aria-label="Dashboard scope">
-        {(Object.keys(scopeIcons) as Scope[]).map((s) => {
-          const Icon = scopeIcons[s];
-          return (
-            <button
-              key={s}
-              type="button"
-              onClick={() => setScope(s)}
-              aria-pressed={scope === s}
-            >
-              <Icon size={15} />
-              {scopeLabels[s]}
-            </button>
-          );
-        })}
+        {scopes.map(({ value, label, Icon }) => (
+          <button
+            key={value}
+            type="button"
+            onClick={() => setScope(value)}
+            aria-pressed={scope === value}
+          >
+            <Icon size={15} />
+            {label}
+          </button>
+        ))}
       </div>
       <button type="button" className="db-mobile-filters" aria-expanded={filtersOpen} aria-controls={filtersId}
         onClick={() => setFiltersOpen((open) => !open)}>
@@ -403,23 +351,16 @@ export default function DashboardFilters({
           ]}
           onChange={(id) => selectCompanyProject(projects.find((p) => p.id === id)?.companyId ?? company, id)}
         />
-        <MultiChoice
+        <DashboardChoice
           label="Resources"
           choices={available}
           selected={users}
-          onChange={pickUsers}
-          placeholder={
-            scope === "Selected users" || scope === "User"
-              ? "Choose resources"
-              : "All resources"
-          }
-          search
-          multiple={scope !== "User"}
-          explicit={scope === "Selected users"}
+          onChange={pickResource}
+          placeholder={scope === "User" ? "Choose a resource" : "All resources"}
         />
         <DateFilter value={date} dates={billingMonths}
           onChange={(date) => change({ ...filters, date })}
-          monthControl={<MultiChoice
+          monthControl={<DashboardChoice
             label="Months"
             choices={months}
             selected={date.months}

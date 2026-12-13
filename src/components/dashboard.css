@@ -416,7 +416,7 @@
   .db-heading h1 { font-size: 27px; }
   .db-actions { justify-content: flex-start; }
   .db-filter-area { gap: 8px; padding: 9px; }
-  .db-scopes { display: grid; grid-template-columns: auto auto auto auto; gap: 0; width: 100%; }
+  .db-scopes { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; width: 100%; }
   .db-scopes button { justify-content: center; padding: 7px 4px; font-size: 11px; }
   .db-scopes button svg { display: none; }
   .db-all-filters { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -2,7 +2,7 @@ import type { Entry, PurchaseOrder, Workspace } from "../server/types";
 import { compareDates, dateRange, todayDate, type DateFilterValue, type DateSort } from "./date-filter.ts";
 import { coversFullBillingPeriod, dashboardCoveredMonths, dashboardEntryCoverage, dashboardMonthSlices, measureKeys, type Measures } from "./dashboard-periods.ts";
 
-export type DashboardScope = "Global" | "Company" | "User" | "Selected users";
+export type DashboardScope = "Global" | "Company" | "User";
 export type DashboardFilters = {
   scope: DashboardScope;
   company: string;
@@ -104,8 +104,6 @@ export function* dashboardEntriesInScope<T extends Entry>(
   data: { entries: readonly T[]; orders: readonly PurchaseOrder[] },
   filters: Pick<DashboardFilters, "company" | "project" | "scope" | "users">,
 ) {
-  const selectedUsers = new Set(filters.users);
-  const restrictUsers = filters.scope === "User" || filters.scope === "Selected users";
   const orderById = new Map(data.orders.map((order) => [order.id, order]));
   const counts = new Map<string, number>();
   for (const entry of data.entries) {
@@ -114,7 +112,7 @@ export function* dashboardEntriesInScope<T extends Entry>(
   }
   for (const entry of data.entries) {
     if (filters.company && entry.companyId !== filters.company) continue;
-    if (restrictUsers && !selectedUsers.has(entry.resourceId)) continue;
+    if (filters.scope === "User" && entry.resourceId !== filters.users[0]) continue;
     const order = orderById.get(entry.orderId);
     const projectId = order?.projectId ?? "";
     if (!filters.project || filters.project === projectId) {

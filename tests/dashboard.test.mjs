@@ -51,7 +51,7 @@ test("project and company filters use the historical PO assignment, including re
   assert.equal(result.totals.revenue, 1600);
   assert.equal(result.people.length, 1);
   assert.equal(buildDashboardModel(data, { ...selected, company: "c1" }).rows.length, 0);
-  const empty = buildDashboardModel(data, { ...selected, scope: "Selected users", users: [] });
+  const empty = buildDashboardModel(data, { ...selected, users: [] });
   assert.equal(empty.totals.profit, 0);
   assert.deepEqual(empty.series, []);
 });
@@ -141,7 +141,7 @@ test("refresh repairs a stale year using the selected project's billing history"
   const custom = { ...saved, date: { ...saved.date, mode: "custom", start: "2024-01-01", end: "2024-02-01" } };
   assert.equal(restoreDashboardYear(data, custom, "2027-01-05"), custom);
   assert.deepEqual(buildDashboardModel(data, custom).availableMonths, ["2026-12"]);
-  const emptyScope = { ...saved, scope: "Selected users", users: [] };
+  const emptyScope = { ...saved, scope: "User", users: [] };
   assert.equal(restoreDashboardYear(data, emptyScope), emptyScope);
   assert.deepEqual(buildDashboardModel(data, emptyScope).availableMonths, []);
 });

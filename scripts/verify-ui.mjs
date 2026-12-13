@@ -771,6 +771,24 @@ try {
           view.toLowerCase().replaceAll(" ", "-"),
       );
     if (view === "Dashboard") {
+      const scopes = page.locator(".db-scopes");
+      assert.deepEqual(await scopes.getByRole("button").allTextContents(), ["Portfolio", "Company", "Resource"]);
+      const storageKey = "infocus-po.filters." + snapshot.actor.id;
+      async function restoreLegacyComparison(company, project, date) {
+        const users = snapshot.resources.slice(0, 2).map((person) => person.id);
+        const saved = { scope: "Selected users", company, project, users, date, dateSort: "" };
+        await page.evaluate(({ key, saved }) => sessionStorage.setItem(key, JSON.stringify(saved)), { key: storageKey, saved });
+        await page.reload();
+        const expectedScope = company ? "Company" : "Global";
+        await page.waitForFunction(({ key, scope }) => JSON.parse(sessionStorage.getItem(key))?.scope === scope,
+          { key: storageKey, scope: expectedScope });
+        await scopes.getByRole("button", { name: company ? "Company" : "Portfolio", exact: true, pressed: true }).waitFor();
+        await page.getByRole("button", { name: "Resources: All resources", exact: true }).waitFor();
+        const restored = await page.evaluate((key) => JSON.parse(sessionStorage.getItem(key)), storageKey);
+        assert.deepEqual(restored.users, []);
+        assert.deepEqual([restored.company, restored.project, restored.date.mode], [company, project, date.mode]);
+        if (date.mode === "year") assert.equal(restored.date.year, date.year);
+      }
       const company = page.getByRole("combobox", {
         name: "Company",
         exact: true,
@@ -885,7 +903,6 @@ try {
         await page.reload();
         await page.getByRole("button", { name: "Show " + projectYear + " records" }).click();
         await checkDashboardCards(projectYearTotals);
-        const storageKey = "infocus-po.filters." + snapshot.actor.id;
         await page.evaluate((key) => {
           const saved = JSON.parse(sessionStorage.getItem(key));
           saved.date.year = "1900";
@@ -895,24 +912,34 @@ try {
         await page.getByRole("combobox", { name: "Year", exact: true }).getByText(projectYear, { exact: true }).waitFor();
         await checkDashboardCards(projectYearTotals);
         assert.equal(await page.evaluate((key) => JSON.parse(sessionStorage.getItem(key)).date.year, storageKey), projectYear);
-        await page.getByRole("button", { name: "Reset dashboard filters" }).click();
-        await choose("Date filter", "All dates");
-        await page.getByRole("button", { name: "Compare resources", exact: true }).click();
-        await page.getByRole("button", { name: /^Resources:/ }).click();
-        const picker = page.getByRole("group", { name: "Resources", exact: true });
-        await picker.getByRole("button", { name: "Clear selection" }).click();
-        await checkDashboardAmounts([]);
-        const selected = [...new Set(allEntries.map((row) => row.resourceId))].slice(0, 2);
-        for (const id of selected) {
-          const person = snapshot.resources.find((item) => item.id === id);
-          await picker.getByRole("button", { name: person.name, exact: true }).click();
-        }
-        await page.keyboard.press("Escape");
-        await checkDashboardAmounts(allEntries.filter((row) => selected.includes(row.resourceId)));
-        await checkDashboardTableScroll(".db-user-history .db-table-wrap");
-        await page.getByRole("button", { name: "Reset dashboard filters" }).click();
-        console.log("Dashboard cards, date and resource filters, keyboard inspection and filtered CSV reconcile.");
+        await restoreLegacyComparison(selectedCompany.id, project.id, { ...initialDateFilter(), mode: "year", year: projectYear });
+        await checkDashboardCards(projectYearTotals);
       }
+      await restoreLegacyComparison("", "", { ...initialDateFilter(), mode: "all" });
+      await checkDashboardAmounts(allEntries);
+      const resourceIds = [...new Set(allEntries.map((row) => row.resourceId))].slice(0, 2);
+      if (resourceIds.length) {
+        const picker = page.getByRole("group", { name: "Resources", exact: true });
+        await scopes.getByRole("button", { name: "Resource", exact: true }).click();
+        for (const id of resourceIds) {
+          const person = snapshot.resources.find((resource) => resource.id === id);
+          await page.getByRole("button", { name: /^Resources:/ }).click();
+          await picker.getByRole("textbox", { name: "Search resources" }).fill(person.name);
+          await picker.getByRole("button", { name: person.name, exact: true }).click();
+          await picker.waitFor({ state: "hidden" });
+          await scopes.getByRole("button", { name: "Resource", exact: true, pressed: true }).waitFor();
+          await page.getByRole("heading", { name: person.name + " overview", exact: true }).waitFor();
+          await checkDashboardAmounts(allEntries.filter((row) => row.resourceId === id));
+          assert.deepEqual(await page.evaluate((key) => JSON.parse(sessionStorage.getItem(key)).users, storageKey), [id]);
+        }
+        await checkDashboardTableScroll(".db-user-history .db-table-wrap");
+        await page.getByRole("button", { name: /^Resources:/ }).click();
+        await picker.getByRole("button", { name: "All resources", exact: true }).click();
+        await scopes.getByRole("button", { name: "Portfolio", exact: true, pressed: true }).waitFor();
+        await checkDashboardAmounts(allEntries);
+      }
+      await page.getByRole("button", { name: "Reset dashboard filters" }).click();
+      console.log("Dashboard scope choices, saved filter migration, individual resource totals and date filters reconcile.");
       for (const width of [1024, 768, 360]) {
         await page.setViewportSize({ width, height: 840 });
         // Charts measure their new width in a ResizeObserver after the viewport changes.

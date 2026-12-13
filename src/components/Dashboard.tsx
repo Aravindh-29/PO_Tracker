@@ -209,7 +209,9 @@ export default function Dashboard({ data: workspace, navigate, target }: Props) 
     try {
       const raw = sessionStorage.getItem(storageKey);
       if (!raw) return;
-      const saved = JSON.parse(raw) as Filters & { year?: string; months?: string[] };
+      const saved = JSON.parse(raw) as Omit<Filters, "scope"> & {
+        scope: Filters["scope"] | "Selected users"; year?: string; months?: string[];
+      };
       if (
         !["Global", "Company", "User", "Selected users"].includes(
           saved.scope,
@@ -222,7 +224,8 @@ export default function Dashboard({ data: workspace, navigate, target }: Props) 
       const project = data.projects.find((p) => p.id === saved.project && (!saved.company || p.companyId === saved.company));
       const eligible = dashboardResources(data, saved.company, project?.id);
       const eligibleIds = new Set(eligible.map((r) => r.id));
-      const users = saved.users.filter((id) => eligibleIds.has(id));
+      const scope = saved.scope === "Selected users" ? (saved.company ? "Company" : "Global") : saved.scope;
+      const users = scope === "User" ? saved.users.filter((id) => eligibleIds.has(id)).slice(0, 1) : [];
       const defaults = initialFilters(data);
       const storedDate = saved.date ?? { ...defaults.date, year: saved.year, months: saved.months,
         mode: saved.months?.length ? "month" : "year" };
@@ -231,9 +234,11 @@ export default function Dashboard({ data: workspace, navigate, target }: Props) 
         ? { ...storedDate, year: storedDate.year, months: storedDate.months.filter((month) => /^(0[1-9]|1[0-2])$/.test(month)) }
         : defaults.date;
       const dateSort = saved.dateSort === "oldest" || saved.dateSort === "newest" ? saved.dateSort : "";
-      const restored = restoreDashboardYear(data, { scope: saved.scope, company: saved.company, project: project?.id ?? "", users, date, dateSort });
+      const restored = restoreDashboardYear(data, { scope, company: saved.company, project: project?.id ?? "", users, date, dateSort });
       setFilters(restored);
-      if (restored.date.year !== date.year) sessionStorage.setItem(storageKey, JSON.stringify(restored));
+      if (scope !== saved.scope || users.length !== saved.users.length || restored.date.year !== date.year) {
+        sessionStorage.setItem(storageKey, JSON.stringify(restored));
+      }
     } catch {
       /* The dashboard remains usable with browser storage disabled. */
     }
@@ -259,7 +264,6 @@ export default function Dashboard({ data: workspace, navigate, target }: Props) 
   const user = data.resources.find((r) => r.id === filters.users[0]);
   const company = data.companies.find((c) => c.id === filters.company);
   const headline = filters.scope === "User" ? (user ? `${user.name} overview` : "Resource overview")
-    : filters.scope === "Selected users" ? "Resource comparison"
     : selectedProject ? `${selectedProject.name} overview`
     : company ? `${company.name} overview` : "Portfolio overview";
   const { mode, months, year } = filters.date;
@@ -292,7 +296,7 @@ export default function Dashboard({ data: workspace, navigate, target }: Props) 
     [comparison, dateSort]);
   const selection = JSON.stringify(filters);
   const gapPage = usePagedRows(gaps.length, selection);
-  const showHistory = filters.scope === "User" || filters.scope === "Selected users";
+  const showHistory = filters.scope === "User";
   const history = useMemo(() => {
     if (!showHistory) return [];
     return dateSort ? rows : [...rows].sort((a, b) => compareDates(a.end, b.end, "newest") || a.id.localeCompare(b.id));
