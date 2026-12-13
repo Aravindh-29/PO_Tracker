@@ -149,6 +149,9 @@
 .inr-classic-table thead th {
   position: relative;
 }
+.inr-classic-ledger .inr-classic-table thead th {
+  padding-inline: 6px;
+}
 .inr-classic-table thead button {
   font-family: inherit;
 }

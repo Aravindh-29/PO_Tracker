@@ -313,8 +313,7 @@ export function InrClassicOrderTable({ rows, sort, onSort, openOrder, openResour
         <thead>
           <tr>
             {classicColumns.map((field) => (
-              <SortHeader key={field} field={field} sort={sort} onSort={onSort}
-                className={field === "remark" ? "inr-classic-remark" : undefined}>
+              <SortHeader key={field} field={field} sort={sort} onSort={onSort}>
                 {field === "period" ? "Month" : sortColumns[field]}
               </SortHeader>
             ))}

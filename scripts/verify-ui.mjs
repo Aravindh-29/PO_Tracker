@@ -267,6 +267,62 @@ try {
     assert.equal(await trigger.getAttribute("aria-expanded"), "false");
     assert.ok(await trigger.evaluate((button) => button === document.activeElement));
   }
+  async function checkClassicHeaders(view) {
+    const orders = view === "Purchase orders";
+    const toggle = page.getByRole("group", { name: orders ? "Register view" : "Company report view" });
+    const originalStyle = await toggle.getByRole("button", { pressed: true }).innerText();
+    const search = page.getByRole("searchbox", { name: orders ? "Search purchase orders" : "Search report records" });
+    const originalSearch = await search.inputValue();
+    const desktop = page.viewportSize();
+    await toggle.getByRole("button", { name: "Classic" }).click();
+    const table = page.locator("main .inr-classic-table").first();
+    const populatedCount = await table.locator("tbody tr").count();
+    const headings = await table.locator("thead th[scope=col]").allTextContents();
+    assert.ok(headings.length > 1);
+    for (const width of [desktop.width, 390]) {
+      await page.setViewportSize({ width, height: desktop.height });
+      for (const empty of [false, true]) {
+        await search.fill(empty ? "__no_matching_classic_table_records__" : originalSearch);
+        await page.waitForFunction(count => document.querySelector("main .inr-classic-table tbody")?.rows.length === count,
+          empty ? 0 : populatedCount);
+        assert.deepEqual(await table.locator("thead th[scope=col]").allTextContents(), headings);
+        const layout = await table.evaluate(element => {
+          const pane = element.closest(".inr-ledger");
+          const header = element.tHead;
+          const cells = [...header.rows[header.rows.length - 1].cells];
+          const brokenLabels = cells.filter(cell => {
+            const bounds = cell.getBoundingClientRect();
+            const text = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+            const range = document.createRange();
+            while (text.nextNode()) {
+              for (const word of text.currentNode.textContent.matchAll(/\S+/g)) {
+                range.setStart(text.currentNode, word.index);
+                range.setEnd(text.currentNode, word.index + word[0].length);
+                const rects = [...range.getClientRects()];
+                if (rects.length !== 1 || rects[0].left < bounds.left - 1 || rects[0].right > bounds.right + 1) return true;
+              }
+            }
+            return false;
+          }).map(cell => cell.textContent.trim());
+          pane.scrollLeft = pane.scrollWidth;
+          const last = cells.at(-1).getBoundingClientRect();
+          const edge = pane.getBoundingClientRect().left + pane.clientLeft + pane.clientWidth;
+          const endVisible = last.right <= edge + 1 && last.left >= pane.getBoundingClientRect().left - 1;
+          const scrolled = pane.scrollLeft > 0;
+          pane.scrollLeft = 0;
+          return { headerHeight: header.offsetHeight, brokenLabels, endVisible, scrolled, pageWidth: document.documentElement.scrollWidth };
+        });
+        const state = `${view}, ${empty ? "empty" : "unfiltered"}, ${width}px`;
+        assert.ok(layout.headerHeight <= 48, state + " must have a compact header, got " + layout.headerHeight + "px");
+        assert.deepEqual(layout.brokenLabels, [], state + " column headings must fit without breaking words");
+        assert.ok(layout.endVisible, state + " last heading should be reachable");
+        if (width === 390) assert.ok(layout.scrolled && layout.pageWidth <= width, state + " scrolls inside the table");
+      }
+    }
+    await page.setViewportSize(desktop);
+    await search.fill(originalSearch);
+    await toggle.getByRole("button", { name: originalStyle }).click();
+  }
   const views = [
     "Dashboard",
     "Purchase orders",
@@ -298,6 +354,8 @@ try {
       .waitFor();
     const title = await page.locator("main h1").innerText();
     assert.ok(title.trim());
+    if (["Purchase orders", "Company reports", "Per-PO Summary", "Per-Resource Profitability"].includes(view))
+      await checkClassicHeaders(view);
     if (view === "Purchase orders") {
       assert.equal(title, view);
       await page.getByRole("table", { name: "INR purchase orders", exact: true }).waitFor();
