@@ -1,0 +1,18 @@
+.login-screen .login-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  /* Only the sky above the photographed ribbon sits behind the animated surface. */
+  background:
+    radial-gradient(ellipse at 94% 88%, #fff0e9df, transparent 53%),
+    radial-gradient(ellipse at 18% 106%, #ccc9f8ba, transparent 48%),
+    url("/brand/login-ribbon.webp") center top / 100% 560% no-repeat #f2effa;
+}
+
+.login-screen .login-backdrop canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
